@@ -130,6 +130,7 @@ function get_the_terms() { return array(); }
 function wp_get_post_terms() { return array(); }
 function get_ancestors() { return array(); }
 function wp_get_attachment_url( $id ) { return 'https://store.test/image/' . $id; }
+function wp_get_attachment_image_url( $id, $size = 'thumbnail' ) { return 'https://store.test/image/' . $id . '-64x64'; }
 function is_wp_error( $value ) { return $value instanceof WP_Error; }
 function get_comment_meta( $id, $key, $single = false ) { return $single ? ( $GLOBALS['comment_meta'][$id][$key] ?? '' ) : array(); }
 function get_locale() { return 'en_US'; }

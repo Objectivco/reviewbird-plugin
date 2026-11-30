@@ -161,7 +161,7 @@ check( $product->get_id() === $data['id'] && $variation->get_id() === $data['var
 check( ( version_compare( WC_VERSION, '9.1', '>=' ) ? $product_gtin : '' ) === $data['global_unique_id'], 'Product GTIN failed on this WooCommerce version.' );
 check( ( version_compare( WC_VERSION, '9.1', '>=' ) ? $variation_gtin : '' ) === $data['variations'][0]['global_unique_id'], 'Variation GTIN failed on this WooCommerce version.' );
 check( array( 0, 1 ) === array_keys( $data['images'] ), 'Gallery images must remain a JSON array when an image URL is missing.' );
-check( array( 'id', 'legacy_external_ids', 'name', 'slug', 'permalink', 'type', 'status', 'sku', 'global_unique_id', 'brand', 'price', 'image', 'images', 'stock_status', 'in_stock', 'tags', 'categories', 'variations' ) === array_keys( $data ), 'Product response fields changed.' );
+check( array( 'id', 'legacy_external_ids', 'name', 'slug', 'permalink', 'type', 'status', 'sku', 'global_unique_id', 'brand', 'price', 'image', 'thumbnail', 'images', 'stock_status', 'in_stock', 'tags', 'categories', 'variations' ) === array_keys( $data ), 'Product response fields changed.' );
 check( REVIEWBIRD_VERSION === $result->get_headers()['X-Reviewbird-Version'], 'Version header changed.' );
 remove_filter( 'wp_get_attachment_url', $attachment_url, 10 );
 check_error( reviewbird_rest_get_product( request( array( 'id' => 9999999 ) ) ), 'product_not_found', 404 );

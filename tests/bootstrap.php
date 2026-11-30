@@ -369,6 +369,8 @@ function comments_open( $post_id = null ) {
 function post_password_required( $post = null ) { return false; }
 function get_comment_meta( $id, $key, $single = false ) { return WP_Fake::$comment_meta[ $id ][ $key ] ?? ( $single ? '' : array() ); }
 function wp_get_attachment_url( $id ) { return WP_Fake::$attachments[ $id ] ?? false; }
+function wp_get_attachment_image_url( $id, $size = 'thumbnail' ) { return wp_get_attachment_url( $id ); }
+function add_image_size( $name, $width = 0, $height = 0, $crop = false ) {}
 
 // Request context.
 function is_product() { return WP_Fake::$context['is_product']; }

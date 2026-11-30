@@ -3,7 +3,7 @@
  * Plugin Name: Reviewbird
  * Plugin URI: https://reviewbird.com
  * Description: Automated review collection for WooCommerce that blocks spam, catches complaints, and showcases your best feedback.
- * Version: 1.3.5
+ * Version: 1.3.6
  * Author: Reviewbird
  * Text Domain: reviewbird
  * Domain Path: /languages
@@ -29,7 +29,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'REVIEWBIRD_VERSION', '1.3.5' );
+define( 'REVIEWBIRD_VERSION', '1.3.6' );
 define( 'REVIEWBIRD_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REVIEWBIRD_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'REVIEWBIRD_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
@@ -78,6 +78,8 @@ function reviewbird_run(): void {
 	add_filter( 'woocommerce_rest_shop_order_object_query', 'reviewbird_query_all_languages', 10, 2 );
 	add_filter( 'woocommerce_rest_product_review_query', 'reviewbird_query_all_languages', 10, 2 );
 	add_action( 'woocommerce_new_order', 'reviewbird_save_order_locale', 10, 2 );
+	// Small product image for Reviewbird widgets; older uploads fall back to the closest existing size.
+	add_image_size( 'reviewbird-thumbnail', 64, 64, true );
 
 	// Admin.
 	if ( is_admin() ) {

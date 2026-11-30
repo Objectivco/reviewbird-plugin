@@ -3,7 +3,7 @@ Contributors: reviewbird, clifgriffin
 Tags: woocommerce, woocommerce product reviews, woocommerce reviews, judge.me, rich snippets, review snippets, SEO
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 1.3.5
+Stable tag: 1.3.6
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -241,6 +241,9 @@ For development: `pnpm run dev`
 
 == Changelog ==
 
+= 1.3.6 =
+Fix - Load small product images in review walls, carousels, and the review form instead of full-size photos.
+
 = 1.3.5 =
 Fix - Remove the external link icon from the Documentation link on the Plugins screen.
 
@@ -372,6 +375,9 @@ Fix - Fix issue with min_rating parameter for API calls.
 * Compatibility updates for WordPress.org submission
 
 == Upgrade Notice ==
+
+= 1.3.6 =
+Faster review widgets: product images now load at a small size.
 
 = 1.3.5 =
 Remove the external link icon from the Documentation link on the Plugins screen.

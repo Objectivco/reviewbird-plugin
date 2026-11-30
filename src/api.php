@@ -614,6 +614,8 @@ function reviewbird_format_product( $product, bool $variation = false ): array {
 		'brand'               => $brand ? $brand : null,
 		'price'               => $product->get_price(),
 		'image'               => wp_get_attachment_url( $product->get_image_id() ),
+		// Smallest existing square size of at least 64px, or the full image.
+		'thumbnail'           => wp_get_attachment_image_url( $product->get_image_id(), array( 64, 64 ) ),
 	);
 	if ( $variation ) {
 		return $common + array(
@@ -651,6 +653,7 @@ function reviewbird_format_product( $product, bool $variation = false ): array {
 		'brand'               => $common['brand'],
 		'price'               => $common['price'],
 		'image'               => $common['image'],
+		'thumbnail'           => $common['thumbnail'],
 		'images'              => array_values( array_filter( array_map( 'wp_get_attachment_url', $product->get_gallery_image_ids() ) ) ),
 		'stock_status'        => $product->get_stock_status(),
 		'in_stock'            => $product->is_in_stock(),
