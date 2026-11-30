@@ -75,11 +75,16 @@ function reviewbird_carousel_shortcode( $atts ): string {
 		wp_localize_script( 'reviewbird-carousel', 'reviewbirdCarouselConfig', array( 'apiUrl' => reviewbird_get_api_url() ) );
 	}
 
+	// On a product page, tell the showcase which product it sits on, so one "current product" showcase serves every product.
+	$product     = $GLOBALS['product'] ?? null;
+	$product_key = $product instanceof \WC_Product ? sprintf( ' data-product-key="%s"', esc_attr( reviewbird_product_id( $product->get_id() ) ) ) : '';
+
 	return sprintf(
-		'<div data-reviewbird-carousel data-store-id="%s" data-carousel-id="%s" data-locale="%s"></div>',
+		'<div data-reviewbird-carousel data-store-id="%s" data-carousel-id="%s" data-locale="%s"%s></div>',
 		esc_attr( $store_id ),
 		esc_attr( $atts['id'] ),
-		esc_attr( implode( '-', array_slice( explode( '_', get_locale() ), 0, 2 ) ) )
+		esc_attr( implode( '-', array_slice( explode( '_', get_locale() ), 0, 2 ) ) ),
+		$product_key
 	);
 }
 

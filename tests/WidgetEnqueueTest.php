@@ -34,6 +34,14 @@ final class WidgetEnqueueTest extends TestCase {
 		}
 	}
 
+	public function test_showcase_names_the_product_only_on_a_product_page(): void {
+		WP_Fake::$options['reviewbird_store_id'] = 148;
+		self::assertStringNotContainsString( 'data-product-key', reviewbird_carousel_shortcode( array( 'id' => '7' ) ) );
+
+		$GLOBALS['product'] = WP_Fake::product( 3932 );
+		self::assertStringContainsString( ' data-product-key="3932"', reviewbird_carousel_shortcode( array( 'id' => '7' ) ) );
+	}
+
 	public function test_badge_uses_connected_store_and_enqueues_once_for_multiple_placements(): void {
 		WP_Fake::$options['reviewbird_store_id'] = 37;
 		self::assertSame( array(), WP_Fake::$script_calls );
