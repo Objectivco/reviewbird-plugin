@@ -380,7 +380,7 @@ function is_wc_endpoint_url( $endpoint ) { return 'view-order' === $endpoint && 
 function is_order_received_page() { return WP_Fake::$context['order_received']; }
 function get_locale() { return WP_Fake::$context['locale']; }
 function get_user_locale() { return WP_Fake::$context['locale']; }
-function wp_get_environment_type() { return 'production'; }
+function wp_get_environment_type() { return 'staging'; } // A staging store must still use production Reviewbird.
 function home_url( $path = '' ) { return 'https://store.test' . $path; }
 function admin_url( $path = '' ) { return 'https://store.test/wp-admin/' . $path; }
 function add_query_arg( $args, $url ) { return $url . '?' . http_build_query( $args ); }

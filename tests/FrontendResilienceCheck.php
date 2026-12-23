@@ -114,7 +114,6 @@ function is_product() { return true; }
 function doing_action( $hook ) { return false; }
 function get_queried_object_id() { return 5; }
 function get_posts( $args ) { return array(); }
-function wp_get_environment_type() { return 'production'; }
 function get_post_type( $id ) { return 'product'; }
 function wc_get_logger() { return new class { public function __call( $level, $args ) {} }; }
 

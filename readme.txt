@@ -3,7 +3,7 @@ Contributors: reviewbird, clifgriffin
 Tags: woocommerce, woocommerce product reviews, woocommerce reviews, judge.me, rich snippets, review snippets, SEO
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -241,6 +241,9 @@ For development: `pnpm run dev`
 
 == Changelog ==
 
+= 1.3.8 =
+Fix - Show review widgets on stores where WP_ENVIRONMENT_TYPE is set to staging. The plugin now always uses the live Reviewbird service unless REVIEWBIRD_ENVIRONMENT is set.
+
 = 1.3.7 =
 New - Any showcase can now show reviews for the product page it is on. Choose "Current Product" as its review source in Reviewbird.
 
@@ -378,6 +381,9 @@ Fix - Fix issue with min_rating parameter for API calls.
 * Compatibility updates for WordPress.org submission
 
 == Upgrade Notice ==
+
+= 1.3.8 =
+Review widgets now load on stores marked as staging in WordPress.
 
 = 1.3.7 =
 Showcases can now show reviews for the product page they are on.

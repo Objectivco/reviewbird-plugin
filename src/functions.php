@@ -138,16 +138,14 @@ function reviewbird_product_meta_id( int $product_id ): int {
 }
 
 /**
- * Get the Reviewbird environment. REVIEWBIRD_ENVIRONMENT overrides WordPress's type.
+ * Get the Reviewbird environment: production unless REVIEWBIRD_ENVIRONMENT is set.
+ *
+ * WordPress's environment type describes the store's site, not Reviewbird's servers.
  *
  * @return string 'production', 'staging', or a custom REVIEWBIRD_ENVIRONMENT value.
  */
 function reviewbird_get_environment(): string {
-	if ( defined( 'REVIEWBIRD_ENVIRONMENT' ) ) {
-		return REVIEWBIRD_ENVIRONMENT;
-	}
-
-	return 'staging' === wp_get_environment_type() ? 'staging' : 'production';
+	return defined( 'REVIEWBIRD_ENVIRONMENT' ) ? REVIEWBIRD_ENVIRONMENT : 'production';
 }
 
 /**
